@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ورداه شيراز — دليل سياحي لشيراز</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<script>
+// ترجمة كل النصوص
+const translations = {
+  ar: {
+    'translator-name': 'wardah_shiraz',
+    'translator-role': 'مرشدة سياحية ومترجمة — شيراز',
+    'insta-link': '@wardah_shiraz',
+    'wa-link': 'واتساب',
+    'email-link': 'hoseini.sh.2929@gmail.com',
+    'hero-text': 'شيراز — مدينة الحب والتاريخ',
+    'hero-sub': 'دليل سياحي شامل للمعالم، الجولات، والصور',
+    'places-title': 'أهم معالم شيراز',
+    'hafez': 'قبر حافظ',
+    'saadi': 'سعدیه',
+    'persepolis': 'تخت جمشید (برسبوليس)',
+    'nasir': 'مسجد نصیرالملک',
+    'eram': 'حديقة إرم',
+    'karim': 'قلعة كريم خان',
+    'quran': 'دروازه القرآن',
+    'vakil-bazaar': 'بازار وكيل',
+    'vakil-bath': 'حمّام وكيل',
+    'n-rustam': 'نقش رستم',
+    'about-title': 'عن الراهـنة',
+    'about-desc': 'ورداه (wardah_shiraz) مرشدة سياحية ومترجمة متخصصة في جولات شيراز — حجز جولات خاصة، صور، وخدمات ترجمة للسياح.',
+    'haitham-logo': 'تصميم هيثم النعيمي<br>Design by Haitham Al-Nuaimi<br>طراحی هیثم نعیمی'
+  },
+  fa: {
+    'translator-name': 'ورداه_شیراز',
+    'translator-role': 'راهنمای گردشگری و مترجم — شیراز',
+    'insta-link': '@wardah_shiraz',
+    'wa-link': 'واتساپ',
+    'email-link': 'hoseini.sh.2929@gmail.com',
+    'hero-text': 'شیراز — شهر عشق و تاریخ',
+    'hero-sub': 'راهنمای جامع جاذبه‌ها، تورها و تصاویر',
+    'places-title': 'مهم‌ترین جاذبه‌های شیراز',
+    'hafez': 'آرامگاه حافظ',
+    'saadi': 'سعدی',
+    'persepolis': 'تخت جمشید (پرسپولیس)',
+    'nasir': 'مسجد نصیرالملک',
+    'eram': 'باغ ارم',
+    'karim': 'قلعه کریم خان',
+    'quran': 'دروازه قرآن',
+    'vakil-bazaar': 'بازار وکیل',
+    'vakil-bath': 'حمام وکیل',
+    'n-rustam': 'نقش رستم',
+    'about-title': 'درباره راهـنه',
+    'about-desc': 'ورداه (wardah_shiraz) راهنمای گردشگری و مترجم متخصص در تورهای شیراز — رزرو تور خصوصی، عکس‌ها و خدمات ترجمه برای گردشگران.',
+    'haitham-logo': 'طراحی هیثم نعیمی<br>Design by Haitham Al-Nuaimi<br>تصميم هيثم النعيمي'
+  },
+  en: {
+    'translator-name': 'wardah_shiraz',
+    'translator-role': 'Tour Guide & Translator — Shiraz',
+    'insta-link': '@wardah_shiraz',
+    'wa-link': 'WhatsApp',
+    'email-link': 'hoseini.sh.2929@gmail.com',
+    'hero-text': 'Shiraz — City of Love & History',
+    'hero-sub': 'Complete guide to landmarks, tours, and photos',
+    'places-title': 'Top Shiraz Attractions',
+    'hafez': 'Hafez Tomb',
+    'saadi': 'Saadi',
+    'persepolis': 'Persepolis',
+    'nasir': 'Nasir al-Mulk Mosque',
+    'eram': 'Eram Garden',
+    'karim': 'Karim Khan Citadel',
+    'quran': 'Quran Gate',
+    'vakil-bazaar': 'Vakil Bazaar',
+    'vakil-bath': 'Vakil Bath',
+    'n-rustam': 'Naqsh-e Rustam',
+    'about-title': 'About Wardah',
+    'about-desc': 'Wardah (wardah_shiraz) is a tour guide & translator specialized in Shiraz tours — private tour booking, photos, and translation services for tourists.',
+    'haitham-logo': 'Design by Haitham Al-Nuaimi<br>تصميم هيثم النعيمي<br>طراحی هیثم نعیمی'
+  }
+};
+
+// دالة تغيير اللغة
+function changeLang(lang) {
+  Object.keys(translations[lang]).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.innerHTML = translations[lang][id];
+    }
+  });
+
+  // تحديث الأزرار لتوضيح اللغة الحالية
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+}
+
+// تفعيل اللغة العربية افتراضياً عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', () => {
+  changeLang('ar');
+
+  // إضافة الاستماع للأزرار
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      changeLang(btn.dataset.lang);
+    });
+  });
+});
+</script>
+
+<body>
+  <!-- top header (translator) -->
+  <header class="top-header">
+    <div class="translator">
+      <img src="images/1.jpg" alt="wardah_shiraz" class="translator-photo"/>
+      <div class="translator-meta">
+        <h1 id="translator-name">wardah_shiraz</h1>
+        <p id="translator-role">مرشدة سياحية ومترجمة — شيراز</p>
+        <div class="translator-contacts">
+          <a id="insta-link" href="https://instagram.com/wardah_shiraz" target="_blank" rel="noopener">@wardah_shiraz</a>
+          <a id="wa-link" href="https://wa.me/989174754914" target="_blank" rel="noopener">واتساب</a>
+          <a id="email-link" href="mailto:hoseini.sh.2929@gmail.com">hoseini.sh.2929@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <button class="lang-btn active" data-lang="ar">العربية</button>
+      <button class="lang-btn" data-lang="fa">فارسی</button>
+      <button class="lang-btn" data-lang="en">English</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2 id="hero-text">شيراز — مدينة الحب والتاريخ</h2>
+      <p id="hero-sub">دليل سياحي شامل للمعالم، الجولات، والصور</p>
+    </section>
+
+    <section class="places-section">
+      <h3 id="places-title">أهم معالم شيراز</h3>
+      <div class="places-grid">
+        <!-- each card links to a separate page in /places/ -->
+        <a class="place-card" href="places/hafez.html">
+          <img src="images/hafz.webp" alt="Hafez">
+          <h4 data-key="hafez">قبر حافظ</h4>
+        </a>
+
+        <a class="place-card" href="places/saadi.html">
+          <img src="images/sadya.jpg" alt="Saadi">
+          <h4 data-key="saadi">سعدیه</h4>
+        </a>
+
+        <a class="place-card" href="places/persepolis.html">
+          <img src="images/tkt.jpg" alt="Persepolis">
+          <h4 data-key="persepolis">تخت جمشید (برسبوليس)</h4>
+        </a>
+
+        <a class="place-card" href="places/nasir-al-molk.html">
+          <img src="images/nseer.jpg" alt="Nasir al-Mulk">
+          <h4 data-key="nasir">مسجد نصیرالملک</h4>
+        </a>
+
+        <a class="place-card" href="places/eram.html">
+          <img src="images/arm.jpg" alt="Eram Garden">
+          <h4 data-key="eram">حديقة إرم</h4>
+        </a>
+
+        <a class="place-card" href="places/karim-khan.html">
+          <img src="images/qlaa.jpg" alt="Karim Khan">
+          <h4 data-key="karim">قلعة كريم خان</h4>
+        </a>
+
+        <a class="place-card" href="places/quran-gate.html">
+          <img src="images/qraan.jpg" alt="Quran Gate">
+          <h4 data-key="quran">دروازه القرآن</h4>
+        </a>
+
+        <a class="place-card" href="places/vakil-bazaar.html">
+          <img src="images/bazar.jpg" alt="Vakil Bazaar">
+          <h4 data-key="vakil-bazaar">بازار وكيل</h4>
+        </a>
+
+        <a class="place-card" href="places/vakil-bath.html">
+          <img src="images/hmam.jpg" alt="Vakil Bath">
+          <h4 data-key="vakil-bath">حمّام وكيل</h4>
+        </a>
+
+        <a class="place-card" href="places/naghsh-e-rustam.html">
+          <img src="images/naqsh.jpg" alt="Naqsh-e Rustam">
+          <h4 data-key="n-rustam">نقش رستم</h4>
+        </a>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h3 id="about-title">عن الراهـنة</h3>
+      <p id="about-desc">ورداه (wardah_shiraz) مرشدة سياحية ومترجمة متخصصة في جولات شيراز — حجز جولات خاصة، صور، وخدمات ترجمة للسياح.</p>
+      <div class="socials">
+        <a href="https://instagram.com/wardah_shiraz" target="_blank">Instagram</a>
+        <a href="https://wa.me/989174754914" target="_blank">WhatsApp</a>
+        <a href="mailto:hoseini.sh.2929@gmail.com">Email</a>
+      </div>
+    </section>
+  </main>
+
+  
+   <!-- Footer مع شعار تصميم هيثم النعيمي -->
+<footer style="text-align:center; padding:20px; background:#f9f9f9; margin-top:50px;">
+  <div class="haitham-logo">
+    <a href="https://www.instagram.com/h1.1hk" target="_blank">
+      <img src="images/HAITHAM.jpg" alt="Haitham Logo">
+    </a>
+    <p>
+      تصميم هيثم النعيمي<br>
+      Design by Haitham Al-Nuaimi<br>
+      طراحی هیثم نعیمی
+    </p>
+    
+  <p>رابط حسابي 
+    
+  </p>
+  <p>https://www.instagram.com/h1.1hk</p>
+  <p>@h1.1hk</p>
+  </div>
+</footer>
+
+<style>
+.haitham-logo img {
+  width: 120px;
+  height: 120px;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  border: 3px solid #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+
+.haitham-logo img:hover {
+  border-radius: 50%;
+  transform: scale(1.1);
+}
+
+.haitham-logo p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  font-family: "Cairo", sans-serif;
+}
+</style>
+
+
+
+
+  
+
+
+  <script src="scripts.js"></script>
+</body>
+</html>
